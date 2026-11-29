@@ -1,16 +1,13 @@
-Goal: finish Connect (clean planner, real routes, automatic parcels) and ship to Play.
-
+Goal: Connect fleet system live and in use by a pilot SACCO.
 Done
-- PR #20 merged + live (4424e0c): trips/templates/admin pick vehicle type (33 default), driver's bus found or made from plate (companies/fleet.py driver_bus); "Seat booked" push (bookings/views.py _push_booked); 400 not 500 on non-object JSON (connect/parsers.py), bad ids, trips list N+1.
-- Breakers (backend, frontend 360px all roles, deploy/push): all critical/high fixed; backend 1063 OK, fullstack 11/11, CI green.
-- Verified live: APK cert = assetlinks fingerprint; Render runs daphne (websockets OK).
-
+- PR #26 merged to main (b793f07): fleet keys, conductor label, bus/stage QR, stage queue, cash accounting, Fleet desk, map bus anchored on zoom/pan. CI green; Vercel prod deployed.
+- Breaker rounds per phase + final; e2e fleet simulation clean (/tmp script, not in repo).
 Next
-- Collins on demo phone: tap "turn on bus alerts" on passenger dashboard once; book a seat -> "Seat booked" push.
-- Drivers whose bus number is a fleet no. (not plate) need the bus added once under Buses & seats.
-- Decide default parcel prices; verify City Shuttle / Super Metro routes; return-route schedules; phone OTP; paginate get_all_bookings.
-
+- Confirm Render backend deployed b793f07 and migrations ran (buses 0004-0005, drivers 0006-0007, companies 0025-0026, fleet 0001-0003).
+- Per company: Queue setup page -> turn on queue, cash gate limit, stop fares, time bands. Off by default.
+- Print bus/stage QR sheet (manager > QR codes).
+- Daraja + USSD (P4) not built: verify official field formats in Daraja sandbox first.
 Gotchas
-- Tests need env from .github/workflows/ci.yml backend job (+NUM_PROXIES=1, BEHIND_TLS_PROXY=True for some probes).
-- Fullstack Playwright locally: channel undefined + executablePath /opt/pw-browsers/chromium.
-- Run redis-server outside the repo or it drops dump.rdb into backend/.
+- CI=1 Playwright uses `npm run preview`: rebuild before running e2e.
+- fleet migration TransactionTestCases break sim tests only when labels run in odd order; full run is fine.
+- Postgres+Redis test run must be serial (shared throttle cache).
