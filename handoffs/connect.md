@@ -6,7 +6,8 @@ Next
 - Confirm Render backend deployed b793f07 and migrations ran (buses 0004-0005, drivers 0006-0007, companies 0025-0026, fleet 0001-0003).
 - Per company: Queue setup page -> turn on queue, cash gate limit, stop fares, time bands. Off by default.
 - Print bus/stage QR sheet (manager > QR codes).
-- Daraja + USSD (P4) not built: verify official field formats in Daraja sandbox first.
+- PR #27 merged (0bd950b): USSD + STK pay-by-fleet, Paybill remittances, refunds-due, Paybill review screen. All OFF until Render env set (DARAJA_*, USSD_*, CALLBACK_PROXY_HOPS=1), then `manage.py register_c2b_urls`, AT USSD callback /api/pay/ussd/<token>/.
+- Test in Daraja sandbox (DEBUG on) before production.
 Gotchas
 - CI=1 Playwright uses `npm run preview`: rebuild before running e2e.
 - fleet migration TransactionTestCases break sim tests only when labels run in odd order; full run is fine.
