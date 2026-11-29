@@ -8,6 +8,7 @@ Next
 - Print bus/stage QR sheet (manager > QR codes).
 - PR #27 merged (0bd950b): USSD + STK pay-by-fleet, Paybill remittances, refunds-due, Paybill review screen. All OFF until Render env set (DARAJA_*, USSD_*, CALLBACK_PROXY_HOPS=1), then `manage.py register_c2b_urls`, AT USSD callback /api/pay/ussd/<token>/.
 - Test in Daraja sandbox (DEBUG on) before production.
+- PR #28 merged (fa134b7): full security sweep fixes. Optional SIGNUP_OTP_REQUIRED=true on Render once AT SMS credits are confirmed.
 Gotchas
 - CI=1 Playwright uses `npm run preview`: rebuild before running e2e.
 - fleet migration TransactionTestCases break sim tests only when labels run in odd order; full run is fine.
