@@ -29,3 +29,4 @@ Nexus maintains this file. One rule per line, max 50 lines. Replace, don't dupli
 - Client documents: take logo, phone and email from the client's own website, not from mockups.
 - Before sending a design, view the render and check that no text overlaps a photo.
 - Big builds: finish the whole task without progress check-ins; stop only to ask for something needed.
+- Repo named without owner: search all public GitHub, not only Collins's account.
