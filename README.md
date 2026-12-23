@@ -46,3 +46,5 @@ Run `scripts/check.sh` before committing.
 
 ## Credits
 Code-writing rules adapted from [ponytail](https://github.com/DietrichGebert/ponytail) (MIT) and [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills). `fix-bug` condensed from [superpowers](https://github.com/obra/superpowers) systematic-debugging (MIT). `nexus-design` synthesized from Anthropic frontend-design, impeccable, unslop (CC BY 4.0, Damir Sokolovsky), taste-skill and ui-ux-pro-max; sources in the skill file.
+
+Last updated: 2026-12-23.
